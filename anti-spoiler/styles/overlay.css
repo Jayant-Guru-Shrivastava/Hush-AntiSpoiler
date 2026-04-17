@@ -1,0 +1,319 @@
+/* Hush — Anti-Spoiler TLDR overlay styles
+   All rules namespaced under .hush-overlay and marked !important to resist host-page CSS. */
+
+.hush-overlay, .hush-overlay * {
+  box-sizing: border-box !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif !important;
+}
+
+.hush-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 2147483647 !important;
+  animation: hush-fade 180ms ease-out !important;
+}
+
+@keyframes hush-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hush-slide { from { transform: translateY(10px); } to { transform: translateY(0); } }
+@keyframes hush-spin { to { transform: rotate(360deg); } }
+
+.hush-backdrop {
+  position: absolute !important;
+  inset: 0 !important;
+  background: rgba(20, 20, 22, 0.58) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+}
+
+.hush-card {
+  position: relative !important;
+  width: min(580px, calc(100vw - 32px)) !important;
+  max-height: calc(100vh - 64px) !important;
+  margin: 5vh auto 0 !important;
+  padding: 24px 28px 20px !important;
+  background: #fff !important;
+  color: #1d1d1f !important;
+  border-radius: 16px !important;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.28), 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+  overflow-y: auto !important;
+  animation: hush-slide 220ms ease-out !important;
+}
+
+.hush-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 12px !important;
+}
+
+.hush-brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.hush-dot {
+  display: inline-block !important;
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(135deg, #007aff, #5856d6) !important;
+}
+
+.hush-brand-name {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.2px !important;
+  color: #1d1d1f !important;
+}
+
+.hush-tag {
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: #86868b !important;
+}
+
+.hush-close {
+  background: none !important;
+  border: none !important;
+  font-size: 22px !important;
+  line-height: 1 !important;
+  color: #86868b !important;
+  cursor: pointer !important;
+  padding: 4px 10px !important;
+  border-radius: 6px !important;
+}
+.hush-close:hover {
+  background: #f5f5f7 !important;
+  color: #1d1d1f !important;
+}
+
+.hush-title {
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.3px !important;
+  line-height: 1.3 !important;
+  margin-bottom: 4px !important;
+  color: #1d1d1f !important;
+}
+
+.hush-meta {
+  font-size: 12px !important;
+  color: #86868b !important;
+  margin-bottom: 18px !important;
+}
+
+.hush-body { min-height: 80px !important; }
+
+.hush-loader {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  font-size: 13px !important;
+  color: #86868b !important;
+  padding: 24px 0 !important;
+}
+
+.hush-spinner {
+  display: inline-block !important;
+  width: 14px !important;
+  height: 14px !important;
+  border: 2px solid #e5e5e7 !important;
+  border-top-color: #1d1d1f !important;
+  border-radius: 50% !important;
+  animation: hush-spin 0.8s linear infinite !important;
+}
+
+.hush-badges {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin-bottom: 14px !important;
+}
+
+.hush-badge {
+  display: inline-block !important;
+  padding: 4px 10px !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.3px !important;
+  text-transform: uppercase !important;
+  color: #1d1d1f !important;
+  background: #f0f0f2 !important;
+  border-radius: 100px !important;
+}
+.hush-badge-sub {
+  background: #fff !important;
+  border: 1px solid #e5e5e7 !important;
+  color: #515154 !important;
+}
+
+.hush-pill {
+  display: inline-block !important;
+  padding: 4px 10px !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.3px !important;
+  text-transform: uppercase !important;
+  border-radius: 100px !important;
+  margin-left: auto !important;
+}
+.hush-pill-yes { background: #e6f7eb !important; color: #148d3b !important; }
+.hush-pill-maybe { background: #fff4e0 !important; color: #a85b00 !important; }
+.hush-pill-no { background: #fde7e7 !important; color: #b42323 !important; }
+
+.hush-summary {
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+  color: #1d1d1f !important;
+  margin-bottom: 12px !important;
+  white-space: pre-wrap !important;
+}
+
+.hush-reason {
+  font-size: 12px !important;
+  color: #86868b !important;
+  font-style: italic !important;
+  margin-bottom: 18px !important;
+}
+
+.hush-verdict-wrap {
+  border-top: 1px solid #e5e5e7 !important;
+  padding-top: 16px !important;
+  margin-top: 8px !important;
+}
+
+.hush-verdict-label {
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.4px !important;
+  text-transform: uppercase !important;
+  color: #86868b !important;
+  margin-bottom: 8px !important;
+}
+
+.hush-verdict {
+  position: relative !important;
+}
+
+.hush-blur {
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+  color: #1d1d1f !important;
+  background: #fafafa !important;
+  border-radius: 10px !important;
+  padding: 14px 16px !important;
+  filter: blur(7px) !important;
+  user-select: none !important;
+  transition: filter 320ms ease !important;
+  max-height: 180px !important;
+  overflow: hidden !important;
+}
+.hush-verdict[data-revealed="true"] .hush-blur {
+  filter: blur(0) !important;
+  user-select: text !important;
+  max-height: 360px !important;
+  overflow-y: auto !important;
+}
+
+.hush-reveal {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  background: #1d1d1f !important;
+  color: #fff !important;
+  border: none !important;
+  padding: 9px 18px !important;
+  border-radius: 100px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.2px !important;
+  cursor: pointer !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28) !important;
+  transition: transform 120ms ease, box-shadow 120ms ease !important;
+}
+.hush-reveal:hover {
+  transform: translate(-50%, -50%) scale(1.03) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34) !important;
+}
+
+.hush-nothing {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-top: 8px !important;
+  padding: 12px 14px !important;
+  background: #f0faf4 !important;
+  color: #148d3b !important;
+  border-radius: 10px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+.hush-nothing-dot {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 20px !important;
+  height: 20px !important;
+  background: #34c759 !important;
+  color: #fff !important;
+  border-radius: 50% !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+.hush-footer {
+  margin-top: 18px !important;
+  padding-top: 12px !important;
+  border-top: 1px solid #f0f0f2 !important;
+  display: flex !important;
+  gap: 6px !important;
+  align-items: center !important;
+  font-size: 11px !important;
+  color: #86868b !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.hush-dot-sep {
+  color: #c7c7cc !important;
+}
+
+.hush-error {
+  padding: 22px 0 !important;
+  text-align: center !important;
+}
+.hush-error-title {
+  font-size: 14px !important;
+  color: #1d1d1f !important;
+  margin-bottom: 10px !important;
+}
+.hush-link {
+  background: none !important;
+  border: none !important;
+  color: #007aff !important;
+  font-size: 13px !important;
+  cursor: pointer !important;
+  padding: 4px 8px !important;
+}
+.hush-link:hover {
+  text-decoration: underline !important;
+}
+
+.hush-retry {
+  margin-top: 14px !important;
+  padding: 8px 16px !important;
+  background: #1d1d1f !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 100px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: opacity 0.15s !important;
+}
+.hush-retry:hover { opacity: 0.9 !important; }

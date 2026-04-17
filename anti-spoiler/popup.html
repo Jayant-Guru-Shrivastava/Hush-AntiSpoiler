@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --blue: #007aff;
+      --purple: #5856d6;
+      --ink: #1d1d1f;
+      --ink-soft: #515154;
+      --muted: #86868b;
+      --line: #e8e8ec;
+      --line-soft: #f0f0f2;
+      --bg-soft: #fafafb;
+    }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+      color: var(--ink);
+      background: #fff;
+    }
+    body {
+      width: 340px;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .view { display: block; }
+    .view.hidden { display: none; }
+
+    /* ---------- Header ---------- */
+    .header {
+      position: relative;
+      padding: 16px 18px 14px;
+      background:
+        radial-gradient(120% 100% at 0% 0%, rgba(0, 122, 255, 0.10), transparent 55%),
+        radial-gradient(120% 100% at 100% 0%, rgba(88, 86, 214, 0.10), transparent 55%),
+        #fff;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .glyph {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      box-shadow: 0 4px 12px rgba(88, 86, 214, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.2px;
+      flex-shrink: 0;
+    }
+    .brand-text { flex: 1; line-height: 1.15; min-width: 0; }
+    .brand-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+    }
+    .brand-tag {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px 8px;
+      color: var(--muted);
+      font-size: 15px;
+      border-radius: 7px;
+      line-height: 1;
+      transition: background 0.12s, color 0.12s;
+    }
+    .icon-btn:hover { background: rgba(0, 0, 0, 0.05); color: var(--ink); }
+
+    /* ---------- Main body ---------- */
+    .body { padding: 14px 18px 16px; }
+
+    .preview-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .preview-title {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+      margin-bottom: 14px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 17px;
+    }
+    .preview-title.empty { color: var(--muted); font-weight: 500; font-style: italic; }
+
+    button.primary {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(180deg, #2a2a2c, #141416);
+      color: #fff;
+      box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.1s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    button.primary:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    button.primary:active { transform: translateY(0); opacity: 0.92; }
+    button.primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+    button.primary .sparkle {
+      display: inline-block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4aa3ff, #8b6bff);
+      box-shadow: 0 0 8px rgba(139, 107, 255, 0.8);
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.4;
+      min-height: 14px;
+    }
+    .status.ok { color: #148d3b; }
+    .status a { color: var(--blue); text-decoration: none; cursor: pointer; font-weight: 500; }
+    .status a:hover { text-decoration: underline; }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      padding: 10px 18px 12px;
+      border-top: 1px solid var(--line-soft);
+      background: var(--bg-soft);
+      font-size: 10.5px;
+      color: var(--muted);
+      text-align: center;
+      letter-spacing: 0.2px;
+    }
+    .footer strong { color: var(--ink-soft); font-weight: 600; }
+
+    /* ---------- Settings view ---------- */
+    .settings-header-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .settings-header-row .brand-text { text-align: left; }
+    .settings-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+    .settings-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+    .field .hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+    .field .hint a { color: var(--blue); text-decoration: none; font-weight: 500; }
+    .field .hint a:hover { text-decoration: underline; }
+    .field .hint code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      background: #f2f2f4;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--ink-soft);
+    }
+
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      background: #fff;
+    }
+    input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.14);
+    }
+
+    .toggle {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      margin: 14px 0;
+      font-size: 12px;
+      line-height: 1.4;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--bg-soft);
+      transition: border-color 0.15s;
+    }
+    .toggle:hover { border-color: var(--line); }
+    .toggle input { margin-top: 2px; flex-shrink: 0; accent-color: var(--blue); }
+    .toggle strong {
+      display: block;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .toggle .toggle-sub {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <!-- ============ Main view ============ -->
+  <div id="view-main" class="view">
+    <div class="header">
+      <div class="header-row">
+        <div class="glyph">H</div>
+        <div class="brand-text">
+          <div class="brand-name">Hush</div>
+          <div class="brand-tag">Anti-Spoiler TLDR</div>
+        </div>
+        <button class="icon-btn" id="btn-to-settings" title="Settings">&#9881;</button>
+      </div>
+    </div>
+
+    <div class="body">
+      <div class="preview-label">Current page</div>
+      <div class="preview-title empty" id="preview-title">Loading…</div>
+      <button class="primary" id="btn-summarize">
+        <span class="sparkle"></span>
+        Summarize (Spoiler-Safe)
+      </button>
+      <div class="status" id="status"></div>
+    </div>
+
+    <div class="footer">Powered by <strong>Google Gemini</strong></div>
+  </div>
+
+  <!-- ============ Settings view ============ -->
+  <div id="view-settings" class="view hidden">
+    <div class="header">
+      <div class="settings-header-row">
+        <button class="icon-btn" id="btn-to-main" title="Back">&larr;</button>
+        <div class="brand-text">
+          <div class="settings-title">Settings</div>
+          <div class="settings-sub">Configure your Gemini connection</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="body">
+      <div class="field">
+        <label for="api-key">Gemini API Key</label>
+        <div class="hint"><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Get a free key →</a> Stored in <code>chrome.storage.local</code>.</div>
+        <input type="password" id="api-key" placeholder="AIza…" autocomplete="off" />
+      </div>
+
+      <div class="field">
+        <label for="model">Model</label>
+        <div class="hint">Default: <code>gemini-3.1-pro-preview</code>. Use <code>gemini-3.1-flash-lite-preview</code> for speed.</div>
+        <input type="text" id="model" placeholder="gemini-3.1-pro-preview" />
+      </div>
+
+      <label class="toggle">
+        <input type="checkbox" id="strict" />
+        <span>
+          <strong>Strict mode (extra leak check)</strong>
+          <span class="toggle-sub">Adds a second LLM call. Slower, more tokens. Off by default — the n-gram guardrail catches most leaks for free.</span>
+        </span>
+      </label>
+
+      <button class="primary" id="btn-save">Save</button>
+      <div class="status" id="save-status"></div>
+    </div>
+  </div>
+
+  <script src="scripts/popup.js"></script>
+</body>
+</html>
