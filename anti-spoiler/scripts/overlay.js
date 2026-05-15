@@ -199,6 +199,12 @@
         <span class="hush-pill ${pillClass}"></span>
       </div>
       <div class="hush-summary"></div>
+      <div class="hush-copy-row">
+        <button class="hush-copy" type="button" aria-label="Copy summary to clipboard">
+          <span class="hush-copy-icon">⧉</span>
+          <span class="hush-copy-text">Copy summary</span>
+        </button>
+      </div>
       <div class="hush-reason"></div>
       ${hideBlock}
     `;
@@ -217,6 +223,29 @@
         const wrap = body.querySelector('.hush-verdict');
         wrap.setAttribute('data-revealed', 'true');
         revealBtn.remove();
+      });
+    }
+
+    const copyBtn = body.querySelector('.hush-copy');
+    if (copyBtn) {
+      const copyTextEl = copyBtn.querySelector('.hush-copy-text');
+      let revertTimer = null;
+      copyBtn.addEventListener('click', async () => {
+        const payload = data.summary || '';
+        if (!payload) return;
+        try {
+          await navigator.clipboard.writeText(payload);
+          copyBtn.classList.add('hush-copy--ok');
+          copyTextEl.textContent = 'Copied!';
+        } catch (e) {
+          copyBtn.classList.add('hush-copy--err');
+          copyTextEl.textContent = 'Copy failed';
+        }
+        clearTimeout(revertTimer);
+        revertTimer = setTimeout(() => {
+          copyBtn.classList.remove('hush-copy--ok', 'hush-copy--err');
+          copyTextEl.textContent = 'Copy summary';
+        }, 1400);
       });
     }
 
